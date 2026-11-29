@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F0E0D"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Top HUD -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:text="FUJI35 // NATIVE BOOTH"
+            android:textColor="#F2EDE4"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvExpCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#1C1916"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="00/24"
+            android:textColor="#FF6B2B"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Live CameraX Viewfinder + Countdown -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#050505">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <View
+            android:id="@+id/flashOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="monospace"
+            android:shadowColor="#000000"
+            android:shadowDx="0"
+            android:shadowDy="4"
+            android:shadowRadius="12"
+            android:text=""
+            android:textColor="#FFFFFF"
+            android:textSize="68sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvStatusBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="#AA0F0E0D"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:padding="6dp"
+            android:text="Kamera Native Siap"
+            android:textColor="#E8E2D5"
+            android:textSize="11sp" />
+    </FrameLayout>
+
+    <!-- Filter & Mode Selector -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFilterLine"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#E67E22"
+                android:fontFamily="monospace"
+                android:text="Garis Tegas"
+                android:textColor="#111111"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFilterHighKey"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#25211D"
+                android:fontFamily="monospace"
+                android:text="High-Key Terang"
+                android:textColor="#F2EDE4"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFilterWarm"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#25211D"
+                android:fontFamily="monospace"
+                android:text="Fuji Warm"
+                android:textColor="#F2EDE4"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFilterNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:backgroundTint="#25211D"
+                android:fontFamily="monospace"
+                android:text="Normal"
+                android:textColor="#F2EDE4"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Action Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnFlipCamera"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:backgroundTint="#221E1A"
+            android:fontFamily="monospace"
+            android:text="Flip"
+            android:textColor="#F2EDE4"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnBooth4x"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1.2"
+            android:backgroundTint="#1B3B52"
+            android:fontFamily="monospace"
+            android:text="Booth 4x"
+            android:textColor="#85C1E9"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnShutter"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1.4"
+            android:backgroundTint="#C0392B"
+            android:fontFamily="monospace"
+            android:text="JEPRET"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnOpenStrip"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1.1"
+            android:backgroundTint="#2E7D32"
+            android:fontFamily="monospace"
+            android:text="STRIP (0)"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Strip Preview & Bluetooth Thermal Print -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="#171513"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/ivStripPreview"
+            android:layout_width="64dp"
+            android:layout_height="96dp"
+            android:background="#FFFFFF"
+            android:contentDescription="Strip Preview"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvBtInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="BT Printer: Belum dipilih"
+                android:textColor="#B8AFA3"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPickBt"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#2B2622"
+                    android:fontFamily="monospace"
+                    android:text="Pilih BT"
+                    android:textColor="#F2EDE4"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnPrintBt"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1.3"
+                    android:backgroundTint="#E67E22"
+                    android:fontFamily="monospace"
+                    android:text="CETAK"
+                    android:textColor="#111111"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

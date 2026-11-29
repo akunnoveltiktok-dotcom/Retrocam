@@ -1,0 +1,2 @@
+rootProject.name = "FujiRetroThermalBooth"
+include(":app")
